@@ -13,12 +13,12 @@ Famous movie line (`data/quotes.csv`) to best still from the Plex library (drive
 - Public on GitHub: <https://github.com/vaugouin/iconic-scenes>, code under MIT (`LICENSE`). `README.md` is the public description, in English, no em dashes.
 - The version lives in `pyproject.toml` and `src/iconic_scenes/__init__.py`: bump both (then `uv lock`) in every commit.
 - Never commit stills (`site/img/`, frames of copyrighted films) or `work/`.
-- Listed in the ecosystem docs: the profile README (`~/Code/vaugouin/README.md`, "Other projects"), the About page (`~/Code/tmdb-front/lib/about.inc.php`) and `tmdb-front/AGENTS.md`, and the roster `~/Nestor/projets/t2s-backlog/topics/related-repositories.txt`. Update them if the repo is renamed or archived.
+- Listed in the ecosystem docs: the profile README (`~/Code/vaugouin/README.md`, "Other projects"), the About page (`~/Code/t2s-front/lib/about.inc.php` since 2026-11-11, formerly in `tmdb-front`) and `tmdb-front/AGENTS.md` (section "Related repositories"), and the roster `~/Nestor/projets/t2s-backlog/topics/related-repositories.txt`. Update them if the repo is renamed or archived.
 
-## Export and tmdb-front
+## Export and the web front
 
 - `export.py` writes `data/iconic-scenes.csv` (one row per line of `quotes.csv`, everything the page shows) and `data/iconic-scenes.sql` (upsert into `T_WC_ICONIC_SCENE`, DDL in `doc/sql/T_WC_ICONIC_SCENE.sql`). `report.py` renders `site/index.html` from the same rows, so the CSV is enough to rebuild the page.
-- tmdb-front `iconic-scenes.php` (`lib/iconic-scenes.inc.php`) renders the same page from the table, in the private folders only. Its stills come from `~/docker/shared_data/iconic-scenes/` on the VPS, mounted read-only at `/iconic-scenes/`; copy `site/img/*.jpg` there, never into git.
+- The `iconic-scenes` plugin of the private repo `t2s-front-plugins` (`iconic-scenes/pages/iconic-scenes.inc.php`, page `x.php?plugin=iconic-scenes&view=iconic-scenes` of `t2s-front`; formerly tmdb-front `iconic-scenes.php`) renders the same page from the table, in private mode only. Its stills come from `~/docker/shared_data/iconic-scenes/` on the VPS, mounted read-only at `/iconic-scenes/` by the Apache of the `tmdb-front` stack (`damp-vaugouin-com`); copy `site/img/*.jpg` there, never into git.
 - The DDL and the load run through route 2 (Philippe, `runsqlvaugouindb.sh`): the agent account cannot write to this table.
 - Subtitle text goes through `export.clean()`: some sidecar files carry NUL bytes, and the MariaDB client stops the load on the first one (2026-10-31, *Some Like It Hot*).
 
